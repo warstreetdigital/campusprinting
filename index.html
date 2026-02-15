@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Print Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f8f9fa;
+  padding-bottom:100px;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 60vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+.hero img.cover {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  z-index:0;
+  transition: transform 8s ease;
+}
+
+.hero:hover img.cover {
+  transform: scale(1.05);
+}
+
+.hero h1 {
+  position:relative;
+  font-family:'Montserrat',sans-serif;
+  font-size:3rem;
+  margin:0;
+  z-index:1;
+  text-shadow:2px 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero p {
+  position:relative;
+  font-size:1.2rem;
+  margin:10px 0;
+  z-index:1;
+  text-shadow:1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.cta-button {
+  position:relative;
+  margin-top:20px;
+  padding:15px 30px;
+  font-size:1.2rem;
+  background:#ff7f50;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  z-index:1;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  background:#e0663c;
+}
+
+/* Section Styles */
+.section { padding:20px; margin-bottom:40px; }
+.section-header { font-weight:700; margin-bottom:10px; font-size:1.3rem; color:#333; text-align:center; }
+
+/* Service Grid */
+.service-grid {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+}
+
+/* Service Card */
+.service-card {
+  width:160px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  text-align:center;
+  padding:10px;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+.service-card:hover { transform:scale(1.03); }
+.service-card img { width:120px; height:120px; object-fit:cover; border-radius:8px; }
+.service-card .name { margin-top:5px; font-weight:600; font-size:0.9rem; }
+.service-card button {
+  margin-top:8px;
+  background:#ff7f50;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 12px;
+  font-weight:600;
+  cursor:pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.service-card button:hover { background:#e0663c; transform:scale(1.05); }
+
+/* Responsive */
+@media(min-width:600px){
+  .hero h1 { font-size:4rem; }
+  .hero p { font-size:1.5rem; }
+  .service-card { width:180px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <img class="cover" src="printhub-hero.jpg" alt="Campus Print Hub">
+  <h1>Campus Print Hub</h1>
+  <p>Upload your files via WhatsApp, we deliver!</p>
+  <button class="cta-button" onclick="scrollToServices()">Start Uploading</button>
+</div>
+
+<!-- Services Section -->
+<div class="section" id="services-section">
+  <div class="section-header">Our Services</div>
+  <div class="service-grid" id="services"></div>
+</div>
+
+<script>
+// Scroll to services
+function scrollToServices() { document.getElementById('services-section').scrollIntoView({behavior:'smooth'}); }
+
+// Data
+const services = [
+  {name:'Assignment Printing', img:'assignment-print.jpg', whatsapp:'Hi Campus Print Hub! I want Assignment Printing.\nNumber of pages / copies:\nDelivery Location:\nNotes:'},
+  {name:'Binding', img:'binding.jpg', whatsapp:'Hi Campus Print Hub! I want Binding.\nType (Spiral/Softcover/Hardcover):\nNumber of copies:\nDelivery Location:\nNotes:'},
+  {name:'Photocopying', img:'photocopy.jpg', whatsapp:'Hi Campus Print Hub! I want Photocopying.\nNumber of pages / sets:\nDelivery Location:\nNotes:'},
+  {name:'Typing & Formatting', img:'typing.jpg', whatsapp:'Hi Campus Print Hub! I want Typing & Formatting.\nDetails:\nDelivery Location:\nNotes:'}
+];
+
+// Populate
+const whatsappNumber = '263779068932';
+const servicesContainer = document.getElementById('services');
+
+services.forEach(service=>{
+  const card=document.createElement('div');
+  card.className='service-card';
+  card.innerHTML=`
+    <img src="${service.img}" alt="${service.name}">
+    <div class="name">${service.name}</div>
+    <button>Upload via WhatsApp</button>
+  `;
+  card.querySelector('button').addEventListener('click',()=>{
+    const url=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(service.whatsapp)}`;
+    window.open(url,'_blank');
+  });
+  servicesContainer.appendChild(card);
+});
+</script>
+
+</body>
+</html>
